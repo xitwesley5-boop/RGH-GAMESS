@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGH GAMES - Catálogo Funcional</title>
+    <meta name="description" content="Coleção de jogos RGH para consoles. Encontre, pesquise e baixe seus títulos favoritos.">
+    
+    <style>
+        /* Variáveis de Tema (Base Dark Mode) */
+        :root {
+            /* Cores de Fundo e Containers */
+            --bg-main-color: #0f172a; 
+            --bg-gradient-end: #071024; 
+            --bg-light: #1e293b; 
+            --bg-darker: #070d19; 
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(30, 41, 59, 0.9); 
+            
+            /* Cores de Destaque */
+            --accent: #10b981; 
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8; 
+            --border-color: rgba(71, 85, 105, 0.5); 
+            --danger-color: #ef4444; 
+            
+            /* Tipografia e Espaçamento */
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --header-height: 70px;
+            --space-xs: 4px;
+            --space-s: 8px;
+            --space-m: 16px;
+            --space-l: 32px;
+            --border-radius-m: 8px;
+            --transition-speed: 0.3s;
+        }
+
+        /* ------------------------- Reset e Base ------------------------- */
+        *, *::before, *::after { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, var(--bg-main-color), var(--bg-gradient-end));
+            background-attachment: fixed; 
+            color: var(--text-color);
+            min-height: 100vh;
+            line-height: 1.6;
+            padding-top: var(--header-height);
+            transition: background var(--transition-speed); 
+        }
+        
+        a { 
+            color: var(--accent); 
+            text-decoration: none; 
+            transition: color var(--transition-speed); 
+        }
+        a:hover { 
+            color: var(--text-color); 
+            text-decoration: underline; 
+        }
+
+        /* ------------------------- Layout Geral ------------------------- */
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 var(--space-m); 
+        }
+        
+        .header {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: var(--header-height);
+            background: rgba(15, 23, 42, 0.95); 
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color); 
+            z-index: 1000;
+        }
+        .header-content { 
+            height: 100%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+        }
+        
+        .logo { 
+            font-size: 1.5em; 
+            font-weight: 700; 
+            color: var(--text-color); 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+        }
+        .logo svg { 
+            width: 30px; 
+            height: 30px; 
+            fill: var(--accent); 
+            margin-right: var(--space-s); 
+        }
+
+        /* ------------------------- Input e Pesquisa ------------------------- */
+        .search-area {
+            margin: var(--space-l) 0 var(--space-m); 
+            display: flex; 
+            gap: var(--space-m); 
+            align-items: stretch;
+            background: var(--bg-light); 
+            padding: var(--space-s); 
+            border-radius: var(--border-radius-m);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .search-input-group { 
+            flex-grow: 1; 
+            position: relative; 
+        }
+        .search-input-group input { 
+            width: 100%; 
+            padding: 10px 10px 10px 40px; 
+            border-radius: var(--border-radius-m);
+            border: 1px solid var(--border-color); 
+            background-color: var(--bg-main-color);
+            color: var(--text-color); 
+            font-size: 1em; 
+            height: 100%;
+            outline: none;
+            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        .search-input-group input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.5); /* Sombra do accent */
+        }
+        .search-input-group .icon-search {
+            position: absolute; 
+            top: 50%; 
+            left: 12px; 
+            transform: translateY(-50%); 
+            width: 20px; 
+            height: 20px; 
+            fill: var(--text-muted);
+        }
+        
+        /* ------------------------- Botões ------------------------- */
+        button {
+            cursor: pointer; 
+            border: none; 
+            padding: 10px 15px; 
+            border-radius: var(--border-radius-m);
+            font-weight: 600; 
+            transition: all var(--transition-speed); 
+            line-height: 1; 
+            white-space: nowrap; 
+            text-transform: uppercase;
+        }
+        .btn.primary { 
+            background-color: var(--accent); 
+            color: var(--bg-main-color); 
+        }
+        .btn.primary:hover { 
+            filter: brightness(0.9); 
+            box-shadow: 0 2px 5px rgba(16, 185, 129, 0.5);
+        }
+        .btn.ghost { 
+            background: transparent; 
+            color: var(--text-color); 
+            border: 1px solid var(--border-color); 
+        }
+        .btn.ghost:hover { 
+            border-color: var(--accent); 
+            color: var(--accent); 
+        }
+        .btn.danger {
+            background-color: var(--danger-color);
+            color: var(--text-color);
+        }
+        .btn.danger:hover {
+            filter: brightness(0.8);
+        }
+        .btn.rect { 
+            padding: 8px 12px; 
+            font-size: 0.9em; 
+        }
+
+        /* ------------------------- Mensagens de Aviso ------------------------- */
+        .password-message, .pdf-message {
+            margin-bottom: var(--space-m); 
+            padding: var(--space-m); 
+            border-radius: var(--border-radius-m); 
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        .password-message { 
+            background-color: rgba(245, 158, 11, 0.2); 
+            border: 1px solid rgba(245, 158, 11, 0.5); 
+        }
+        .pdf-message { 
+            background-color: rgba(16, 185, 129, 0.2); 
+            border: 1px solid rgba(16, 185, 129, 0.5); 
+        }
+        .code { 
+            font-family: monospace; 
+            background: var(--bg-light); 
+            padding: 2px 4px; 
+            border-radius: 4px; 
+            font-size: 0.9em; 
+            color: var(--accent); 
+            word-wrap: break-word;
+            display: inline-block;
+        }
+        .bold { font-weight: 700; }
+        .muted { color: var(--text-muted); }
+
+        /* ------------------------- Grid de Jogos (Catálogo Principal) ------------------------- */
+        .games-grid { 
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-m); 
+            padding-bottom: var(--space-l); 
+        }
+        .card {
+            background-color: var(--bg-card); 
+            border-radius: var(--border-radius-m); 
+            border: 1px solid var(--border-color);
+            display: flex; 
+            align-items: center; 
+            padding: var(--space-s); 
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .card:hover { 
+            background-color: var(--bg-card-hover); 
+            transform: translateY(-2px);
+        }
+
+        .cover-container { 
+            width: 80px; 
+            height: 80px; 
+            flex-shrink: 0; 
+            border-radius: 4px; 
+            overflow: hidden; 
+            background-color: var(--bg-darker); 
+            position: relative; 
+            border: 1px solid var(--border-color);
+        }
+        .cover-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: opacity var(--transition-speed);
+        }
+        .cover-placeholder { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            width: 30px; 
+            height: 30px; 
+            fill: var(--text-muted); 
+        }
+
+        .game-info { 
+            flex-grow: 1; 
+            padding: 0 var(--space-m); 
+        }
+        .game-title { 
+            font-weight: 700; 
+            font-size: 1.1em; 
+            margin-bottom: 4px; 
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .game-details { 
+            display: flex; 
+            gap: var(--space-m); 
+            font-size: 0.85em; 
+        }
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        .detail-item svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--text-muted);
+        }
+        
+        .game-actions {
+            display: flex; 
+            flex-direction: column;
+            gap: var(--space-s); 
+            justify-content: center; 
+            align-items: center; 
+            padding-left: var(--space-m); 
+            border-left: 1px solid var(--border-color); 
+            flex-shrink: 0;
+        }
+
+        /* ------------------------- Footer ------------------------- */
+        .footer { 
+            padding: var(--space-m) 0; 
+            border-top: 1px solid var(--border-color); 
+            text-align: center; 
+            background: var(--bg-darker); 
+            margin-top: var(--space-l); 
+        }
+
+        /* ------------------------- Modais e Overlays ------------------------- */
+        .modal-overlay {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px); 
+            z-index: 2000; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .modal-overlay.open { 
+            opacity: 1; 
+            visibility: visible;
+        }
+        .modal-content { 
+            background: var(--bg-main-color); 
+            padding: var(--space-l); 
+            border-radius: var(--border-radius-m); 
+            width: 90%; 
+            max-width: 600px; 
+            transform: scale(0.95);
+            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+        
+        .desc-content { 
+            padding-top: var(--space-m); 
+            border-top: 1px solid var(--border-color); 
+            margin-top: var(--space-m); 
+            max-height: 70vh; 
+            overflow-y: auto; 
+        }
+        .desc-content h4 { 
+            color: var(--accent); 
+            margin-bottom: var(--space-s); 
+        }
+        .modal-actions { 
+            display: flex; 
+            justify-content: flex-end; 
+            gap: var(--space-s); 
+            margin-top: var(--space-m); 
+        }
+
+        /* ------------------------- Painel ADM ------------------------- */
+        #adminArea {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: var(--bg-darker);
+            z-index: 3000; 
+            transform: translateX(100%); 
+            transition: transform 0.4s ease-in-out;
+            overflow-y: auto; 
+            padding: var(--space-l) 0;
+        }
+        #adminArea.open { 
+            transform: translateX(0); 
+        }
+        .adm-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 2px solid var(--border-color); 
+            padding-bottom: var(--space-m); 
+            margin-bottom: var(--space-l); 
+        }
+        .adm-section { 
+            background: var(--bg-main-color); 
+            padding: var(--space-l); 
+            border-radius: var(--border-radius-m); 
+            margin-bottom: var(--space-l); 
+            border: 1px solid var(--border-color);
+        }
+        
+        /* Formulários ADM */
+        .form-group { 
+            margin-bottom: var(--space-m); 
+        }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: 600; 
+            color: var(--text-color);
+        }
+        input[type="text"], 
+        input[type="password"], 
+        input[type="number"], 
+        textarea, 
+        select {
+            width: 100%; 
+            padding: 10px; 
+            border-radius: var(--border-radius-m); 
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-light); 
+            color: var(--text-color); 
+            font-size: 1em;
+            outline: none;
+            transition: border-color var(--transition-speed);
+        }
+        input:focus, textarea:focus, select:focus {
+             border-color: var(--accent);
+        }
+        .controls-group { 
+            display: flex; 
+            justify-content: flex-end; 
+            gap: var(--space-m); 
+            margin-top: var(--space-m); 
+        }
+        .admin-game-list {
+            list-style: none;
+        }
+        .admin-game-list .game-item {
+            display: flex; 
+            padding: 12px; 
+            border-bottom: 1px solid var(--border-color); 
+            align-items: center;
+            transition: background-color 0.1s;
+        }
+        .admin-game-list .game-item:last-child {
+            border-bottom: none;
+        }
+        .admin-game-list .game-item:hover {
+            background-color: var(--bg-light);
+        }
+        .admin-game-list .game-item .actions {
+            display: flex;
+            gap: var(--space-s);
+            margin-left: var(--space-m);
+        }
+        
+        /* ------------------------- Responsividade ------------------------- */
+        @media (max-width: 900px) {
+            .games-grid {
+                grid-template-columns: 1fr; /* Muda para lista única em telas menores */
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .card { flex-wrap: wrap; }
+            .game-actions { 
+                width: 100%; 
+                flex-direction: row;
+                justify-content: space-around;
+                border-left: none; 
+                border-top: 1px solid var(--border-color);
+                padding: var(--space-s) 0 0 0; 
+                margin-top: var(--space-s);
+            }
+            .game-actions button {
+                flex-grow: 1;
+            }
+            .search-area { flex-direction: column; align-items: stretch; }
+            .search-area button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg style="display: none;">
+        <symbol id="icon-gamepad" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3 7h6v2h-6v-2zm-3 5h2v2h-2v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-6 4h6v2h-6v-2z"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27c.53-.63.85-1.42.85-2.31c0-2.49-2.01-4.5-4.5-4.5S6 8.99 6 11.5s2.01 4.5 4.5 4.5c.89 0 1.68-.32 2.31-.85l.27.28v.79l6 6l1.5-1.5l-6-6zm-5 0c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5s-1.12 2.5-2.5 2.5z"/></symbol>
+        <symbol id="icon-storage" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM2 4h20v16H2V4zm2 2v12h16V6H4zm1 1h14v2H5V7zm0 4h14v2H5v-2zm0 4h14v2H5v-2z"/></symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M1 21h22L12 2L1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4s-4 1.79-4 4s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+    </svg>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" id="siteLogo">
+                <svg><use xlink:href="#icon-gamepad"/></svg>
+                RGH GAMES
+            </div>
+            <nav class="nav-actions">
+                <button id="supportBtn" class="btn rect ghost">
+                    SUPORTE VIA WHATSAPP
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="search-area">
+            <div class="search-input-group">
+                <svg class="icon-search"><use xlink:href="#icon-search"/></svg>
+                <input type="text" id="searchInput" placeholder="Buscar título do jogo ou digitar /ADM para login...">
+            </div>
+            <button id="searchBtn" class="btn primary">BUSCAR</button>
+        </div>
+        
+        <div class="password-message">
+            <p><span class="bold">JOGOS TÊM SENHAS?</span> A maioria não. Se for solicitado, tente estas senhas populares:</p>
+            <p class="code" style="margin-top: var(--space-s);">TriploPlayBR, Legiongamesgod, drex_xbox_360, TokyoGames, Tokyogamesrgh, AnDrex, AnDreX</p>
+        </div>
+
+        <div class="pdf-message">
+            <p><span class="bold">AVISO:</span> Alguns jogos vêm em um arquivo <span class="bold code">.PDF</span> ou <span class="bold code">.TXT</span> que contém o link de download real, pois o jogo foi dividido em 2 ou mais partes.</p>
+        </div>
+        
+        <div id="loadingMessage" style="text-align: center; padding: 50px; color: var(--text-muted); font-size: 1.2em;">
+            Carregando catálogo de jogos...
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+            </div>
+        
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="muted small">RGH Games // Desenvolvido por Drex</p>
+            <p class="small" style="margin-top: 5px;"><a href="#" id="supportFooter">Entre em contato para Suporte e dúvidas</a></p>
+        </div>
+    </footer>
+
+    <div id="descriptionModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="descModalTitle">Detalhes do Jogo</h3>
+            <div class="desc-content">
+                <div style="text-align:center; margin-bottom:var(--space-m);">
+                    <div class="cover-container" style="width:120px; height:120px; margin:0 auto;">
+                         <img id="descModalCover" src="" alt="Capa do Jogo" style="opacity: 0;"/>
+                         <svg id="descModalCoverPlaceholder" class="cover-placeholder" style="width:40px;height:40px;"><use xlink:href="#icon-gamepad"/></svg>
+                    </div>
+                </div>
+                <h4>Descrição do Jogo:</h4>
+                <p id="descModalText" style="white-space: pre-wrap;"></p>
+                <div class="game-details" style="margin-top: var(--space-m); justify-content: space-around; padding-top: var(--space-m); border-top: 1px dashed var(--border-color);">
+                    <span id="descModalSize" class="detail-item muted bold"></span>
+                    <span id="descModalFormat" class="detail-item muted bold"></span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="descModalClose" class="btn primary">FECHAR</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px;">
+            <h3>Acesso Administrativo</h3>
+            <div class="form-group"><label for="loginUser">E-mail</label><input type="text" id="loginUser" required placeholder="admin@rghgames.com"></div>
+            <div class="form-group"><label for="loginPass">Senha</label><input type="password" id="loginPass" required></div>
+            <div id="loginError" style="color:var(--danger-color); margin-bottom:10px; font-size:0.9em; display:none; font-weight: 600;"></div>
+            <div class="modal-actions">
+                <button id="loginCancel" class="btn ghost">CANCELAR</button>
+                <button id="loginSubmit" class="btn primary">ENTRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="disabledOverlay" class="modal-overlay">
+        <div class="modal-content" style="text-align: center; max-width: 500px;">
+            <svg style="width:50px;height:50px;fill:var(--danger-color);margin-bottom:var(--space-m);"><use xlink:href="#icon-warning"/></svg>
+            <h2 style="color: var(--danger-color);">CATÁLOGO DESATIVADO</h2>
+            <p class="muted" style="margin-top: var(--space-m);">O administrador desativou temporariamente o acesso público ao catálogo de jogos.</p>
+            <p class="muted small" style="margin-top: 10px;">Clique em qualquer lugar para tentar reativar. (Apenas ADM logado)</p>
+        </div>
+    </div>
+
+    <div id="adminArea">
+        <div class="container">
+            <div class="adm-header">
+                <h2>PAINEL DE CONTROLE ADM</h2>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <span id="adminWelcome" class="muted bold"></span>
+                    <button id="logoutAdminBtn" class="btn rect danger">SAIR</button>
+                </div>
+            </div>
+
+            <div class="adm-section">
+                <h3>+ Adicionar Novo Jogo</h3>
+                <div class="form-group"><label for="addTitle">Título Completo do Jogo</label><input type="text" id="addTitle" placeholder="Ex: Halo Reach"></div>
+                
+                <div class="form-group">
+                    <label for="addCoverFile">Capa do Jogo (Prioridade: 1 - Upload)</label>
+                    <input type="file" id="addCoverFile" accept="image/*">
+                </div>
+                 <div class="form-group">
+                    <label for="addCoverUrl">URL da Capa (Prioridade: 2 - URL Direta)</label>
+                    <input type="text" id="addCoverUrl" placeholder="Ou cole a URL direta da capa aqui">
+                    <div id="addCoverPreview" style="width:60px;height:60px;margin-top:8px;border:1px solid var(--border-color); background: var(--bg-light);"></div>
+                </div>
+                
+                <div style="display:flex; gap:20px;">
+                    <div class="form-group" style="flex:1;"><label for="addSize">Tamanho (GB) - Apenas números</label><input type="number" step="0.1" id="addSize" placeholder="Ex: 8.5"></div>
+                    <div class="form-group" style="flex:2;"><label for="addLink">Link de Download (Obrigatório)</label><input type="text" id="addLink" placeholder="https://link-para-o-jogo.rar"></div>
+                </div>
+                <div class="form-group"><label for="addDesc">Descrição Detalhada do Jogo</label><textarea id="addDesc" placeholder="Escreva a descrição do jogo aqui."></textarea></div>
+                <div class="controls-group">
+                    <button id="clearFormBtn" class="btn ghost">LIMPAR FORMULÁRIO</button>
+                    <button id="addGameBtn" class="btn primary">ADICIONAR JOGO AO CATÁLOGO</button>
+                </div>
+            </div>
+
+            <div class="adm-section">
+                <h3>Lista de Jogos Atuais (Total: <span id="gameCountEl" class="bold">0</span>)</h3>
+                <div class="admin-game-list" id="adminGameList" style="max-height: 400px; overflow-y: scroll; border: 1px solid var(--border-color); border-radius: var(--border-radius-m); background: var(--bg-light);">
+                    <div style="text-align:center; padding: 20px;" class="muted" id="admListLoader">Carregando lista de gerenciamento...</div>
+                </div>
+            </div>
+            
+            <div class="adm-section">
+                <h3>Configurações Globais e Aparência</h3>
+                
+                <div class="form-group">
+                    <label>Status do Catálogo Público</label>
+                    <button id="toggleDisableBtn" class="btn primary" style="width:100%;" disabled>Carregando Status...</button>
+                    <p class="small muted" style="margin-top: 5px;">Altera se o catálogo é visível para o público em geral.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="themeSelect">Cor de Destaque (Accent)</label>
+                    <select id="themeSelect" style="margin-bottom:var(--space-m);">
+                        <option value="green">Verde Esmeralda (Padrão)</option><option value="yellow">Amarelo Cítrico</option>
+                        <option value="orange">Laranja Fogo</option><option value="blue">Azul Marinho</option>
+                    </select>
+                     <label for="bgThemeSelect">Tema de Fundo Base</label>
+                    <select id="bgThemeSelect">
+                        <option value="default">Padrão Escuro (Gradiente)</option><option value="black">Preto Puro (OLED)</option>
+                    </select>
+                </div>
+                 <div class="form-group">
+                    <label for="bgWallpaperUrl">URL de Wallpaper de Fundo (Opcional - Adiciona opacidade)</label>
+                    <input type="text" id="bgWallpaperUrl" placeholder="https://wallpaper.com/fundo-jogo.jpg">
+                </div>
+                <button id="applyThemeBtn" class="btn primary" style="width:100%;">APLICAR E SALVAR TEMAS</button>
+            </div>
+            
+            <div class="adm-section">
+                 <h3>Gerenciamento de Dados (Importar/Exportar JSON)</h3>
+                <textarea id="jsonArea" placeholder="Cole aqui o JSON para importar ou visualize o exportado" style="min-height: 150px; font-size: 0.8em;"></textarea>
+                <div class="controls-group">
+                    <button id="importJsonBtn" class="btn danger">IMPORTAR JSON (APAGA DADOS ATUAIS)</button>
+                    <button id="exportJsonBtn" class="btn ghost">EXPORTAR JSON (BACKUP)</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+
+    <script>
+        // ------------------------- Configuração do Firebase -------------------------
+        const firebaseConfig = {
+          apiKey: "AIzaSyALlQdgLSIf47ws-r83fcGUSLoFeFM6u6I",
+          authDomain: "rgh-games.firebaseapp.com",
+          databaseURL: "https://rgh-games-default-rtdb.firebaseio.com",
+          projectId: "rgh-games",
+          storageBucket: "rgh-games.firebasestorage.app",
+          messagingSenderId: "630297339410",
+          appId: "1:630297339410:web:10b74ec30da89936f71acb"
+        };
+        
+        // Inicialização dos serviços
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+        const storage = firebase.storage();
+        
+        const gamesRef = db.ref('games');
+        const configRef = db.ref('config');
+
+        // Constantes Globais
+        const PLACEHOLDER_DESC = "Descrição detalhada indisponível ou em breve.";
+        const WHATSAPP_LINK = 'https://wa.me/5551998382881?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20com%20o%20cat%C3%A1logo%20RGH.';
+        const STORAGE_KEYS = { THEME: 'rgh_theme', BG_THEME: 'rgh_bg_theme', };
+        
+        let currentGames = []; 
+        let siteIsDisabled = false;
+        
+        // ------------------------- Cache de Elementos DOM -------------------------
+        const dom = {
+            // Catálogo e Busca
+            gamesGrid: document.getElementById('gamesGrid'), loadingMessage: document.getElementById('loadingMessage'),
+            searchInput: document.getElementById('searchInput'), searchBtn: document.getElementById('searchBtn'),
+            siteLogo: document.getElementById('siteLogo'), supportBtn: document.getElementById('supportBtn'),
+            supportFooter: document.getElementById('supportFooter'), 
+            
+            // ADM - Containers e Login
+            adminArea: document.getElementById('adminArea'), disabledOverlay: document.getElementById('disabledOverlay'),
+            loginModal: document.getElementById('loginModal'), loginError: document.getElementById('loginError'),
+            loginUser: document.getElementById('loginUser'), loginPass: document.getElementById('loginPass'),
+            loginCancel: document.getElementById('loginCancel'), loginSubmit: document.getElementById('loginSubmit'),
+            adminWelcome: document.getElementById('adminWelcome'), logoutAdminBtn: document.getElementById('logoutAdminBtn'),
+            
+            // ADM - Gerenciamento de Jogos
+            adminGameList: document.getElementById('adminGameList'), admListLoader: document.getElementById('admListLoader'),
+            gameCountEl: document.getElementById('gameCountEl'), 
+            addTitle: document.getElementById('addTitle'), addLink: document.getElementById('addLink'),
+            addSize: document.getElementById('addSize'), addDesc: document.getElementById('addDesc'), 
+            addCoverFile: document.getElementById('addCoverFile'), addCoverUrl: document.getElementById('addCoverUrl'),
+            addCoverPreview: document.getElementById('addCoverPreview'),
+            addGameBtn: document.getElementById('addGameBtn'), clearFormBtn: document.getElementById('clearFormBtn'),
+            
+            // ADM - Configurações
+            toggleDisableBtn: document.getElementById('toggleDisableBtn'), 
+            themeSelect: document.getElementById('themeSelect'), bgThemeSelect: document.getElementById('bgThemeSelect'),
+            applyThemeBtn: document.getElementById('applyThemeBtn'), bgWallpaperUrl: document.getElementById('bgWallpaperUrl'),
+            
+            // ADM - Backup
+            jsonArea: document.getElementById('jsonArea'), importJsonBtn: document.getElementById('importJsonBtn'), 
+            exportJsonBtn: document.getElementById('exportJsonBtn'),
+            
+            // Modal de Descrição
+            descriptionModal: document.getElementById('descriptionModal'), descModalTitle: document.getElementById('descModalTitle'),
+            descModalText: document.getElementById('descModalText'), descModalClose: document.getElementById('descModalClose'),
+            descModalSize: document.getElementById('descModalSize'), descModalFormat: document.getElementById('descModalFormat'), 
+            descModalCover: document.getElementById('descModalCover'), descModalCoverPlaceholder: document.getElementById('descModalCoverPlaceholder'),
+        };
+
+        // ------------------------- Funções de Utilidade -------------------------
+        
+        /** Controla o estado de abertura de qualquer modal. */
+        function toggleModal(modalEl, open = null) {
+            const shouldOpen = open === null ? !modalEl.classList.contains('open') : open;
+            modalEl.classList.toggle('open', shouldOpen);
+        }
+
+        /** Cria a string HTML do card do jogo (Otimização por Template Literal). */
+        function createGameCardHTML(game){
+            const sizeText = (game.size !== null && game.size !== undefined && !game.title.toUpperCase().includes('FIFA')) 
+                ? `${Number(game.size).toFixed(1)} GB`
+                : `Tamanho: N/A`;
+
+            const coverElement = game.coverUrl 
+                ? `<img src="${game.coverUrl}" alt="Capa de ${game.title}" style="opacity: 1;" />`
+                : `<svg class="cover-placeholder"><use xlink:href="#icon-gamepad"/></svg>`;
+
+            return `
+                <div class="card" data-id="${game.id}">
+                    <div class="cover-container">${coverElement}</div>
+                    <div class="game-info">
+                        <div class="game-title" title="${game.title}">${game.title}</div>
+                        <div class="game-details">
+                            <span class="detail-item muted small" title="Tamanho do Jogo">
+                                <svg><use xlink:href="#icon-storage"/></svg> ${sizeText}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="game-actions">
+                        <button class="btn rect ghost btn-info" data-id="${game.id}">DETALHES</button>
+                        <button class="btn primary btn-download" data-id="${game.id}">BAIXAR</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ------------------------- Funções de Renderização -------------------------
+        
+        /**
+         * Renderiza a lista de jogos no catálogo principal.
+         * @param {string} filter - O termo de pesquisa.
+         */
+        function renderGames(filter=''){
+            dom.loadingMessage.style.display = 'none';
+            
+            // 1. Lógica de Desativação
+            if (siteIsDisabled && !auth.currentUser) {
+                dom.gamesGrid.innerHTML = '<div class="muted" style="padding: 40px; text-align: center;"><h2>Catálogo Oculto</h2><p>O catálogo está desativado pelo ADM.</p></div>';
+                toggleModal(dom.disabledOverlay, true);
+                return;
+            }
+            toggleModal(dom.disabledOverlay, false);
+            
+            // 2. Filtragem
+            const q = filter.trim().toLowerCase();
+            const shown = q 
+                ? currentGames.filter(g => g.title.toLowerCase().includes(q)) 
+                : currentGames;
+            
+            if(shown.length === 0){
+                dom.gamesGrid.innerHTML = `<div class="muted" style="padding: 40px; text-align: center;"><h2>🎮 Nenhum jogo encontrado.</h2><p>Verifique o termo de busca ou o filtro aplicado.</p></div>`;
+                return;
+            }
+
+            // 3. Geração de HTML em Massa e Injeção
+            const gamesHTML = shown.map(createGameCardHTML).join('');
+            dom.gamesGrid.innerHTML = gamesHTML;
+            
+            // 4. Configura o listener delegado após a injeção do HTML
+            setupCardDelegation();
+        }
+        
+        /**
+         * Configura o único listener de evento no container pai para todos os cards.
+         * (Otimização crucial: Delegação de Eventos)
+         */
+        function setupCardDelegation() {
+            // Remove o listener anterior para evitar duplicação (se chamado após re-render)
+            dom.gamesGrid.removeEventListener('click', handleCardClick);
+            dom.gamesGrid.addEventListener('click', handleCardClick);
+        }
+
+        /** Manipulador de cliques delegado (INFO e DOWNLOAD). */
+        function handleCardClick(event) {
+            const target = event.target;
+            const cardEl = target.closest('.card');
+            
+            if (!cardEl) return;
+            const gameId = cardEl.dataset.id;
+            const game = currentGames.find(g => g.id === gameId);
+            
+            if (!game) return;
+
+            if (target.classList.contains('btn-info')) {
+                openDescriptionModal(game);
+            } else if (target.classList.contains('btn-download')) {
+                handleDownload(game);
+            }
+        }
+        
+        /** Abre o modal de descrição com detalhes do jogo. */
+        function openDescriptionModal(game){
+            dom.descModalTitle.textContent = game.title;
+            dom.descModalText.textContent = game.desc && game.desc.trim() !== '' ? game.desc : PLACEHOLDER_DESC;
+            
+            // Capa
+            if (game.coverUrl) {
+                dom.descModalCover.src = game.coverUrl;
+                dom.descModalCover.style.opacity = 1;
+                dom.descModalCoverPlaceholder.style.display = 'none';
+            } else {
+                 dom.descModalCover.src = '';
+                 dom.descModalCover.style.opacity = 0;
+                 dom.descModalCoverPlaceholder.style.display = 'block';
+            }
+            
+            // Tamanho e Formato
+            let sizeText = (game.size !== null && game.size !== undefined && game.size > 0 && !game.title.toUpperCase().includes('FIFA'))
+                ? `${Number(game.size).toFixed(1)} GB (XBOX 360)` : 'Tamanho: Não Informado';
+            
+            dom.descModalSize.innerHTML = `<svg><use xlink:href="#icon-storage"/></svg> ${sizeText}`;
+            dom.descModalFormat.innerHTML = `<svg style="fill:#f59e0b;"><use xlink:href="#icon-warning"/></svg> Formato: RGH/Xex`;
+            
+            toggleModal(dom.descriptionModal, true);
+        }
+        
+        /** Abre o link de download e incrementa o contador. */
+        function handleDownload(game) {
+            if(game.link){ 
+                window.open(game.link,'_blank');
+                // Contador de Downloads (Opcional, mas mantido para contexto ADM)
+                db.ref(`downloads/${game.id}`).transaction(current => (current || 0) + 1);
+            } else { 
+                alert('Link de download não definido para este jogo. Contate o ADM.'); 
+            }
+        }
+
+        // ------------------------- Funções de Tema e Estilo -------------------------
+        
+        /** Aplica a cor de destaque (Accent) no CSS. */
+        function applyThemeToPage(name){
+            const colors = {
+                green: '#10b981', yellow: '#f59e0b', orange: '#f97316', blue: '#3b82f6'
+            };
+            document.documentElement.style.setProperty('--accent', colors[name] || colors.green);
+            localStorage.setItem(STORAGE_KEYS.THEME, name);
+        }
+        
+        /** Aplica o tema de fundo e wallpaper. */
+        function applyBgThemeToPage(name, wallpaperUrl = null){
+            let mainColor, gradEnd;
+            switch(name){
+                case 'black': mainColor = '#000000'; gradEnd = '#000000'; break;
+                case 'default': default: mainColor = '#0f172a'; gradEnd = '#071024';
+            }
+            
+            let bgImage;
+            if (wallpaperUrl && wallpaperUrl.trim() !== '') {
+                // Adiciona opacidade ao gradiente para permitir que o wallpaper apareça
+                bgImage = `linear-gradient(135deg, ${mainColor}e0, ${gradEnd}e0), url('${wallpaperUrl.trim()}')`; 
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundPosition = 'center center';
+            } else {
+                bgImage = `linear-gradient(135deg, ${mainColor}, ${gradEnd})`;
+                document.body.style.backgroundSize = 'auto';
+            }
+
+            document.documentElement.style.setProperty('--bg-main-color', mainColor);
+            document.documentElement.style.setProperty('--bg-gradient-end', gradEnd);
+            document.body.style.backgroundImage = bgImage;
+            localStorage.setItem(STORAGE_KEYS.BG_THEME, name);
+        }
+
+        // ------------------------- Funções do Painel ADM -------------------------
+
+        /** Abre o painel ADM e renderiza a lista de gerenciamento. */
+        function openAdmin(userEmail){
+            dom.adminArea.classList.add('open');
+            dom.adminWelcome.textContent = `Olá, ${userEmail.split('@')[0]}!`;
+            toggleModal(dom.loginModal, false);
+            renderAdminList();
+            
+            // Popula os seletores de tema com os valores atuais
+            dom.themeSelect.value = document.documentElement.style.getPropertyValue('--accent') === '#f59e0b' ? 'yellow' : 
+                                    document.documentElement.style.getPropertyValue('--accent') === '#f97316' ? 'orange' :
+                                    document.documentElement.style.getPropertyValue('--accent') === '#3b82f6' ? 'blue' : 'green';
+            
+            const currentBg = localStorage.getItem(STORAGE_KEYS.BG_THEME) || 'default';
+            dom.bgThemeSelect.value = currentBg;
+        }
+        
+        /** Renderiza a lista de gerenciamento dentro do painel ADM. */
+        function renderAdminList(){
+            dom.admListLoader.style.display = 'block';
+            dom.adminGameList.innerHTML = '';
+            dom.gameCountEl.textContent = currentGames.length; 
+            
+            // A lista ADM não precisa de otimização pesada (é uma lista de gerenciamento menor)
+            currentGames.forEach((g)=>{
+                const el = document.createElement('div'); 
+                el.className='game-item'; 
+                el.dataset.id = g.id;
+                
+                const span = document.createElement('div'); 
+                span.style.flex='1';
+                span.innerHTML = `<div style="font-weight:700;">${g.title}</div><div style="color:var(--text-muted); font-size:0.8em;">${g.size ? g.size + ' GB' : 's/ GB'} | ID: ${g.id}</div>`; 
+                
+                const actionsDiv = document.createElement('div');
+                actionsDiv.className = 'actions';
+                
+                const btnEdit = document.createElement('button'); 
+                btnEdit.className='btn rect primary'; 
+                btnEdit.textContent='Editar';
+                btnEdit.onclick = ()=> handleEditGame(g);
+                
+                const btnDel = document.createElement('button'); 
+                btnDel.className='btn rect danger'; 
+                btnDel.textContent='Remover';
+                btnDel.onclick = ()=> handleDeleteGame(g);
+                
+                actionsDiv.appendChild(btnEdit);
+                actionsDiv.appendChild(btnDel);
+
+                el.appendChild(span); 
+                el.appendChild(actionsDiv);
+                dom.adminGameList.appendChild(el);
+            });
+            dom.admListLoader.style.display = 'none';
+        }
+        
+        /** Atualiza o texto do botão de toggle de desativação do site. */
+        function updateDisableButton(isDisabled) {
+             siteIsDisabled = isDisabled; 
+             dom.toggleDisableBtn.disabled = false;
+             if(dom.toggleDisableBtn) {
+                 dom.toggleDisableBtn.textContent = isDisabled ? 'HABILITAR SITE AGORA' : 'DESABILITAR SITE AGORA';
+                 dom.toggleDisableBtn.style.backgroundColor = isDisabled ? 'var(--accent)' : 'var(--bg-light)';
+                 dom.toggleDisableBtn.style.color = isDisabled ? 'var(--bg-main-color)' : 'var(--text-color)';
+             }
+             if(!auth.currentUser) renderGames(dom.searchInput.value); 
+        }
+
+        // ------------------------- Manipuladores de Eventos ADM -------------------------
+        
+        function handleLogin(){
+            const email = dom.loginUser.value.trim(); 
+            const pass = dom.loginPass.value;
+            dom.loginError.style.display = 'none';
+            
+            if(!email || !pass) { dom.loginError.textContent = 'Preencha todos os campos.'; dom.loginError.style.display = 'block'; return; }
+            
+            auth.signInWithEmailAndPassword(email, pass)
+                .then((userCredential) => { openAdmin(userCredential.user.email); })
+                .catch((error) => { dom.loginError.textContent = 'Erro de login: ' + error.message; dom.loginError.style.display = 'block'; });
+        }
+        
+        function handleLogout(){ 
+            auth.signOut().then(() => { 
+                dom.adminArea.classList.remove('open'); 
+                renderGames(dom.searchInput.value); 
+                alert('Sessão encerrada com sucesso!');
+            });
+        }
+        
+        /** FUNÇÃO DE PESQUISA CORRIGIDA PARA O REQUISITO /ADM */
+        function handleSearch(){
+            const query = dom.searchInput.value.trim().toUpperCase();
+            if (query === '/ADM') { 
+                dom.searchInput.value = ''; 
+                
+                if(auth.currentUser){
+                    // Se o ADM estiver logado, abre o painel diretamente.
+                    openAdmin(auth.currentUser.email);
+                } else {
+                    // Se não estiver logado, abre o modal de login.
+                    toggleModal(dom.loginModal, true); 
+                }
+                return; 
+            }
+            renderGames(query); 
+        }
+        
+        function handleAddGame(){
+            const title = dom.addTitle.value.trim(); 
+            const link = dom.addLink.value.trim();
+            const sizeValue = dom.addSize.value.trim();
+            
+            if(!title || !link){ 
+                alert('O título e o link de download são obrigatórios!'); 
+                return; 
+            }
+            
+            dom.addGameBtn.textContent = 'PROCESSANDO...'; 
+            dom.addGameBtn.disabled = true;
+
+            const file = dom.addCoverFile.files[0];
+            const coverUrl = dom.addCoverUrl.value.trim();
+            const size = sizeValue ? parseFloat(sizeValue.replace(',', '.')) : null;
+            
+            const saveGameToDatabase = (finalCoverUrl) => {
+                const newGame = { 
+                    title, link, 
+                    size: size, 
+                    desc: dom.addDesc.value.trim() || null,
+                    coverUrl: finalCoverUrl || null,
+                    timestamp: firebase.database.ServerValue.TIMESTAMP 
+                };
+                
+                gamesRef.push(newGame).then(() => {
+                    alert(`Jogo "${title}" adicionado!`);
+                    dom.addGameBtn.textContent = 'ADICIONAR JOGO AO CATÁLOGO'; 
+                    dom.addGameBtn.disabled = false;
+                    dom.clearFormBtn.click(); // Limpa o formulário após o sucesso
+                }).catch(e => { 
+                    alert(`Erro ao adicionar: ${e.message}`); 
+                    dom.addGameBtn.textContent = 'ADICIONAR JOGO AO CATÁLOGO'; 
+                    dom.addGameBtn.disabled = false; 
+                });
+            };
+
+            if (file) {
+                const storageRef = storage.ref(`covers/${Date.now()}-${file.name}`);
+                storageRef.put(file).then(snapshot => snapshot.ref.getDownloadURL())
+                    .then(saveGameToDatabase)
+                    .catch(e => { 
+                        alert(`Erro no Upload: ${e.message}`); 
+                        dom.addGameBtn.textContent = 'ADICIONAR JOGO AO CATÁLOGO'; 
+                        dom.addGameBtn.disabled = false; 
+                    });
+            } else {
+                 saveGameToDatabase(coverUrl); 
+            }
+        }
+        
+        function handleEditGame(game) {
+            const newTitle = prompt('Editar título do jogo:', game.title);
+            if(newTitle === null || newTitle.trim() === '') return;
+            
+            const newLink = prompt('Editar link de download:', game.link || '');
+            if(newLink === null) return;
+            
+            const sizeInput = prompt('Editar tamanho em GB:', game.size !== null && game.size !== undefined ? game.size : '');
+            let newSize = sizeInput ? parseFloat(sizeInput.trim().replace(',', '.')) : null;
+            if (newSize !== null && isNaN(newSize)) newSize = null;
+            
+            const newDesc = prompt('Editar descrição (Opcional):', game.desc || '');
+            const newCoverUrl = prompt('Editar URL da capa (Opcional):', game.coverUrl || '');
+
+            const updatedGame = { 
+                title: newTitle.trim(), 
+                link: newLink.trim(), 
+                size: newSize, 
+                desc: newDesc.trim() || null, 
+                coverUrl: newCoverUrl.trim() || null 
+            };
+            
+            gamesRef.child(game.id).update(updatedGame)
+                .then(()=> alert(`Jogo "${newTitle}" atualizado!`))
+                .catch(e => alert(`Erro ao atualizar: ${e.message}`));
+        }
+        
+        function handleDeleteGame(game){
+            if(confirm(`Tem certeza que deseja remover o jogo "${game.title}" permanentemente?`)){
+                 gamesRef.child(game.id).remove()
+                    .then(() => alert(`Jogo "${game.title}" removido com sucesso!`))
+                    .catch(e => alert(`Erro ao remover: ${e.message}`));
+            }
+        }
+        
+        function handleApplyThemes(){
+            const selAccent = dom.themeSelect.value; 
+            const selBg = dom.bgThemeSelect.value;
+            const wallpaper = dom.bgWallpaperUrl.value.trim();
+            
+            // Salva as configurações na base de dados (que acionará o listener em handleInitialLoad)
+            configRef.update({ 
+                wallpaperUrl: wallpaper, 
+                themeAccent: selAccent, 
+                themeBg: selBg 
+            }).then(() => {
+                applyThemeToPage(selAccent); // Aplicação imediata
+                applyBgThemeToPage(selBg, wallpaper); // Aplicação imediata
+                alert('Configurações visuais aplicadas e salvas no Firebase.'); 
+            }).catch(e => alert(`Erro ao salvar temas: ${e.message}`));
+        }
+        
+        function handleToggleDisable(){
+             // Atualiza o status de "disabled" no Firebase
+             configRef.child('disabled').set(!siteIsDisabled)
+                .then(() => alert(`Site agora está ${!siteIsDisabled ? 'DESABILITADO' : 'HABILITADO'} para o público.`))
+                .catch(e => alert(`Erro ao alterar status: ${e.message}`));
+        }
+
+        function handleExportJson(){
+             try {
+                const exportableGames = currentGames.map(({id, ...rest}) => rest);
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportableGames, null, 2));
+                
+                // Exibe o JSON na área de texto e fornece o download
+                dom.jsonArea.value = JSON.stringify(exportableGames, null, 2);
+                
+                const dlAnchorElem = document.createElement('a'); 
+                dlAnchorElem.setAttribute("href", dataStr); 
+                dlAnchorElem.setAttribute("download", "rgh_games_collection_" + Date.now() + ".json");
+                document.body.appendChild(dlAnchorElem); 
+                dlAnchorElem.click(); 
+                dlAnchorElem.remove();
+            } catch (e) { 
+                alert("Erro ao exportar JSON: " + e.message); 
+            }
+        }
+        
+        function handleImportJson(){
+             if(!confirm("AVISO CRÍTICO: Importar JSON irá APAGAR TODOS os jogos atuais e substituí-los pelo conteúdo do JSON. Continuar?")){ return; }
+             try {
+                const jsonText = dom.jsonArea.value.trim();
+                const newGamesArray = JSON.parse(jsonText);
+                if (!Array.isArray(newGamesArray)) throw new Error("O JSON deve ser um array de objetos de jogo.");
+                
+                const newGamesObject = newGamesArray.reduce((acc, game) => {
+                    // Garante que cada jogo tenha uma nova chave única
+                    const id = gamesRef.push().key; 
+                    acc[id] = {...game, timestamp: firebase.database.ServerValue.TIMESTAMP };
+                    return acc;
+                }, {});
+
+                // Substitui toda a coleção no Firebase
+                gamesRef.set(newGamesObject)
+                    .then(() => alert("Coleção importada com sucesso! A lista será recarregada."))
+                    .catch(e => alert(`Erro ao importar: ${e.message}`));
+            } catch (e) { 
+                alert(`Erro ao processar JSON: Verifique a formatação do JSON. Detalhe: ${e.message}`); 
+            }
+        }
+        
+        // ------------------------- Inicialização e Listeners -------------------------
+
+        function handleInitialLoad(){
+            // 1. Listener do Banco de Dados (Games)
+            gamesRef.on('value', (snapshot) => {
+                const data = snapshot.val();
+                const gamesArray = [];
+                if(data){
+                    Object.keys(data).forEach(key => {
+                        gamesArray.push({ ...data[key], id: key });
+                    });
+                }
+                currentGames = gamesArray.sort((a, b) => a.title.localeCompare(b.title));
+                
+                // Renderização OTIMIZADA do catálogo principal
+                renderGames(dom.searchInput.value); 
+                if(auth.currentUser && dom.adminArea.classList.contains('open')) renderAdminList(); // Atualiza lista ADM se logado E o painel estiver aberto
+            });
+            
+            // 2. Listener de Configurações (Status Disable/Wallpaper/Themes)
+            configRef.on('value', (snap) => {
+                const config = snap.val() || {};
+                siteIsDisabled = config.disabled === true;
+                const wallpaperUrl = config.wallpaperUrl || null;
+                
+                // Aplica as cores salvas no DB ou defaults
+                applyThemeToPage(config.themeAccent || 'green'); 
+                applyBgThemeToPage(config.themeBg || 'default', wallpaperUrl);
+                dom.bgWallpaperUrl.value = wallpaper || ''; // Preenche o campo ADM
+                
+                updateDisableButton(siteIsDisabled);
+            });
+            
+            // 3. Checa Status de Login (FireAuth) - LÓGICA CORRIGIDA AQUI!
+            auth.onAuthStateChanged((user) => {
+                if (user) { 
+                    // O ADM está logado, mas NÃO abrimos o painel ADM automaticamente.
+                    dom.adminWelcome.textContent = `Olá, ${user.email.split('@')[0]}!`;
+                    if (dom.adminArea.classList.contains('open')) renderAdminList(); 
+                } else { 
+                    // Não está logado. Garante que o painel ADM esteja fechado.
+                    dom.adminArea.classList.remove('open'); 
+                }
+                // Renderiza os jogos (necessário caso o status de desativado mude).
+                renderGames(dom.searchInput.value);
+            });
+        }
+        
+        // Atribuição de Event Listeners ao DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            // Catálogo Principal e Suporte
+            dom.searchBtn.addEventListener('click', handleSearch);
+            dom.searchInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); handleSearch(); } });
+            dom.searchInput.addEventListener('input', ()=>{ if(dom.searchInput.value.trim() === '') renderGames(''); });
+            dom.supportBtn.addEventListener('click', ()=>{ window.open(WHATSAPP_LINK,'_blank'); });
+            dom.supportFooter.addEventListener('click', (e)=>{ e.preventDefault(); window.open(WHATSAPP_LINK,'_blank'); });
+            dom.descModalClose.addEventListener('click', ()=>{ toggleModal(dom.descriptionModal, false); });
+            dom.siteLogo.addEventListener('click', ()=>{ alert("Bem-vindo de volta! Digite /ADM na busca para acessar o painel."); });
+            
+            // Modais e Login ADM
+            dom.loginCancel.addEventListener('click', ()=>{ toggleModal(dom.loginModal, false); });
+            dom.loginSubmit.addEventListener('click', handleLogin);
+            
+            // ADM - Gerenciamento de Jogos
+            dom.addGameBtn.addEventListener('click', handleAddGame);
+            dom.clearFormBtn.addEventListener('click', ()=>{ 
+                dom.addTitle.value=''; dom.addLink.value=''; dom.addSize.value=''; dom.addDesc.value=''; 
+                dom.addCoverUrl.value=''; dom.addCoverFile.value=null; 
+                dom.addCoverPreview.innerHTML = ''; 
+            });
+            
+            // ADM - Configurações e Backup
+            dom.logoutAdminBtn.addEventListener('click', handleLogout);
+            dom.toggleDisableBtn.addEventListener('click', handleToggleDisable);
+            dom.applyThemeBtn.addEventListener('click', handleApplyThemes);
+            dom.importJsonBtn.addEventListener('click', handleImportJson);
+            dom.exportJsonBtn.addEventListener('click', handleExportJson);
+            
+            // ADM - Overlay de Desativado (clique reabilita se ADM)
+            dom.disabledOverlay.addEventListener('click', ()=>{ 
+                if(auth.currentUser) handleToggleDisable();
+                else alert('Você não está logado como ADM. Digite /ADM na busca para login.'); 
+            });
+            
+            // ADM - Capa Preview
+            if (dom.addCoverFile) dom.addCoverFile.addEventListener('change', (e)=>{ 
+                const file = e.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = (e) => { dom.addCoverPreview.innerHTML = `<img src="${e.target.result}" alt="Preview" style="width:100%;height:100%;object-fit:cover;">`; dom.addCoverUrl.value = ''; } ; reader.readAsDataURL(file); } else { dom.addCoverPreview.innerHTML = ''; }
+            });
+            if (dom.addCoverUrl) dom.addCoverUrl.addEventListener('input', ()=>{
+                if(dom.addCoverUrl.value.trim() !== ''){ dom.addCoverFile.value = null; dom.addCoverPreview.innerHTML = `<img src="${dom.addCoverUrl.value.trim()}" alt="Preview" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentNode.innerHTML='URL Inválida'">`; } else { dom.addCoverPreview.innerHTML = ''; }
+            });
+
+            // Início da aplicação
+            handleInitialLoad();
+        });
+    </script>
+</body>
+</html>
